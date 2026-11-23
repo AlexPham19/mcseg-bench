@@ -5,7 +5,7 @@
 - Official fitting, development, calibration, and test inputs are **real medical images only**. Generated lesions/images and synthetic medical patches are excluded. Test arrays are software fixtures, never benchmark training examples or results.
 - Preserve [registered split membership](../splits/README.md). Pilot: fold 1,193 training/44 development images, model seed 42, split seed 20261024. Extend using the five registered folds and preregistered model seeds42/43/44.
 - Keep related patient/group views together. Audit linkage, actual mask classes, completeness, orientation, spacing, and preprocessing. Fit dataset statistics and mine negatives from training data only.
-- CSAW44 has informed optimization: report it as development, not an independent test. Score expert A/B separately on the same 26 images, not 52 independent images. Disclose prior test inspection/adaptation.
+- CSAW44 has informed optimization: report it as development, not an independent test. Score source expert `annotator_1`/`annotator_2` separately on the same 26 images, not 52 independent images. Disclose prior test inspection/adaptation.
 - INbreast is evaluation-only. Its27 contour-reference images are nested within94; the67 assumed-empty images are not verified MC-free negatives. Its44 grouping proxies are not independently verified patients. Declare any checkpoint/data overlap.
 
 ## Private data manifest
@@ -25,7 +25,7 @@ case_id,group_id,split,image,mask,label_status,image_sha256,mask_sha256
 | `assumed_empty` | Explicit empty mask under a declared assumption; supplementary evaluation |
 | `unknown` | Excluded from scoring, never silently negative |
 
-Use consistent binary0/1 or0/255 masks in original image coordinates. Audit ignore/multiclass conversion. Include test rows before freezing the manifest/calibrating. Use separate A/B manifests. The organizer controls hidden test labels; file/hash checks are not access control or annotation certification.
+Use consistent binary0/1 or0/255 masks in original image coordinates. Audit ignore/multiclass conversion. Include test rows before freezing the manifest/calibrating. Use separate manifests for the two source expert annotators. The organizer controls hidden test labels; file/hash checks are not access control or annotation certification.
 
 ## Plain U-Net baseline
 

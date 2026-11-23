@@ -9,6 +9,7 @@ mcbench/io.py             manifest/reference/probability validation
 mcbench/metrics.py        pixel/component metrics, group bootstrap
 mcbench/__main__.py       validate, train, predict, lock, evaluate
 scripts/prepare_manifest.py
+scripts/csaw_s/          local calcification-only NPY conversion and audit
 scripts/validate_splits.py
 scripts/verify_integrity.py
 tests/                   software fixtures and metric/protocol checks
@@ -21,6 +22,7 @@ python -m pip install -r requirements.txt
 python scripts/validate_splits.py
 python scripts/verify_integrity.py
 python -m unittest discover -s tests -v
+python -m unittest discover -s scripts/csaw_s -p 'test_*.py' -v
 python -m mcbench --help
 ```
 

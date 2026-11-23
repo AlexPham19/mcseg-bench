@@ -16,6 +16,8 @@ Install a hardware-appropriate PyTorch build separately if needed. Obtain real d
 
 ## 2. Prepare the real-image manifest
 
+For CSAW-S, use the [calcification-only NumPy preparation](CSAW_S_PREPARATION.md). It exports all source images locally and creates the registered five-fold manifests, including separate expert-annotator variants. Images remain raw uint8; the baseline applies normalization at training/prediction time. Reference status remains `unknown` until organizer review.
+
 The organizer audits labels, completeness, grouping, and geometry. Example with placeholder local data paths:
 
 ```bash
@@ -25,7 +27,7 @@ python -m mcbench validate --manifest data/fold1.csv --data-root data/csaw
 
 Use `dense_verified` only after audit; the default is `unknown`. The converter does not resplit or certify annotations. Preserve original class definitions and grouping limitations.
 
-For testing, include test rows in the same frozen manifest **before training/calibration**. Use `--test-csv` only with the correct reference-mask column. Expert A/B require separate manifests; the converter cannot infer the correct annotator mask. INbreast contour/assumed-empty rows need their respective statuses and explicit masks, not blanket `dense_verified` labels.
+For testing, include test rows in the same frozen manifest **before training/calibration**. Use `--test-csv` only with the correct reference-mask column. The source expert `annotator_1`/`annotator_2` references require separate manifests; the generic converter cannot infer the correct annotator mask. INbreast contour/assumed-empty rows need their respective statuses and explicit masks, not blanket `dense_verified` labels.
 
 ## 3. Train and select a checkpoint
 
