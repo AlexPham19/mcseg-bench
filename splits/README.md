@@ -19,7 +19,7 @@ Files:
 - `development.csv`: complete eligible development membership.
 - `fold_1/` through `fold_5/`: exact `train.csv` and `validation.csv` lists.
 - `folds.json`: validation group assignments; train groups are the development complement.
-- `expert_evaluation.csv`: **26 images / 23 supplied expert groups**, evaluated against annotators A and B separately on the same image set. This is not 52 independent images.
+- `expert_evaluation.csv`: **26 images / 23 supplied expert groups**, evaluated against source `annotator_1` and `annotator_2` separately on the same image set. This is not 52 independent images; no A/B alias mapping is inferred.
 - `excluded_expert_linked.csv`: 15 excluded development records; these do not enter any fold.
 
 The first fold matches the current comparison registry: **193 train / 44 validation**. These counts must not be applied to every fold. Provider group identifiers and the registered conservative cross-release exclusion policy are preserved; this does not certify independently verified clinical patient linkage. Prior expert-cohort inspection and adaptive development must be disclosed when interpreting subsequent evaluations.

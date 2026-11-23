@@ -4,6 +4,7 @@ __pycache__/
 .env.*
 .venv/
 data/
+CSAW-S-prepared*/
 runs/
 *.dcm
 *.png
