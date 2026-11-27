@@ -103,6 +103,8 @@ def main():
         if command == "predict":
             p.add_argument("--checkpoint",required=True,type=Path)
         if command == "train":
+            p.add_argument("--architecture", choices=("unet", "b5_imagenet", "b5_mammoclip"), default="unet")
+            p.add_argument("--pretrained-checkpoint", type=Path)
             for key in ("seed","epochs","steps","batch","patch","width"):
                 help_text = "Training patches per optimizer update (inference tiles use batch8)" if key=="batch" else "Baseline "+key
                 p.add_argument("--"+key,type=int,default=getattr(DEFAULTS,key),help=help_text)
@@ -123,7 +125,10 @@ def main():
         print("Wrote locked evaluation; no threshold selection on evaluated split")
     elif args.command == "train":
         from .baseline import train
-        train(rows,args.data_root,args.out,args.seed,args.epochs,args.steps,args.batch,args.patch,args.width,args.lr,args.device)
+        if (args.architecture == "b5_mammoclip") != (args.pretrained_checkpoint is not None):
+            ap.error("--pretrained-checkpoint is required only for b5_mammoclip")
+        train(rows,args.data_root,args.out,args.seed,args.epochs,args.steps,args.batch,args.patch,args.width,args.lr,args.device,
+              architecture=args.architecture, pretrained_checkpoint=args.pretrained_checkpoint)
         info = read_json(args.out/"training.json")
         info["manifest_sha256"] = sha(args.manifest)
         info["training_inputs"] = [dict(case_id=r["case_id"],image_sha256=sha(relative(args.data_root,r["image"])),mask_sha256=sha(relative(args.data_root,r["mask"]))) for r in rows if r["split"] in ("train","dev")]
