@@ -21,7 +21,13 @@ def normalize(image):
     return np.clip((x-lo)/(hi-lo), 0, 1).astype(np.float32)
 
 
-def make_model(width=DEFAULTS.width):
+def make_model(width=DEFAULTS.width, architecture="unet", initialize=False, pretrained_checkpoint=None):
+    if architecture in ("b5_imagenet", "b5_mammoclip"):
+        from .efficientnet_b5 import EfficientNetB5UNet
+        initialization = architecture.removeprefix("b5_") if initialize else "random"
+        return EfficientNetB5UNet(initialization=initialization, checkpoint=pretrained_checkpoint)
+    if architecture != "unet":
+        raise ValueError(f"Unknown architecture: {architecture}")
     import torch
     from torch import nn
     class Block(nn.Sequential):
@@ -72,7 +78,8 @@ def tiled(model, image, device, patch=DEFAULTS.patch, stride=None, batch=DEFAULT
 
 
 def train(rows, root, output, seed=DEFAULTS.seed, epochs=DEFAULTS.epochs, steps=DEFAULTS.steps,
-          batch=DEFAULTS.batch, patch=DEFAULTS.patch, width=DEFAULTS.width, lr=DEFAULTS.lr, device="cpu"):
+          batch=DEFAULTS.batch, patch=DEFAULTS.patch, width=DEFAULTS.width, lr=DEFAULTS.lr, device="cpu",
+          architecture="unet", pretrained_checkpoint=None):
     import torch
     from .metrics import measure, aggregate
     out = Path(output)
@@ -92,7 +99,7 @@ def train(rows, root, output, seed=DEFAULTS.seed, epochs=DEFAULTS.epochs, steps=
     torch.use_deterministic_algorithms(True)
     torch.set_num_threads(min(4, torch.get_num_threads()))
     rng = np.random.default_rng(seed)
-    model = make_model(width).to(device)
+    model = make_model(width, architecture, initialize=True, pretrained_checkpoint=pretrained_checkpoint).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=DEFAULTS.weight_decay,
                                  betas=DEFAULTS.adam_betas, eps=DEFAULTS.adam_eps, amsgrad=DEFAULTS.adam_amsgrad)
     out.mkdir(parents=True,exist_ok=True)
@@ -149,10 +156,11 @@ def train(rows, root, output, seed=DEFAULTS.seed, epochs=DEFAULTS.epochs, steps=
         history.append(dict(epoch=epoch,train_loss=float(np.mean(losses)),dev_positive_macro_iou=score))
         if score > best:
             best = score
-            torch.save(dict(state=model.state_dict(),width=width,patch=patch,epoch=epoch),out/"model.pt")
+            torch.save(dict(state=model.state_dict(),width=width,patch=patch,epoch=epoch,architecture=architecture),out/"model.pt")
         print(f"epoch={epoch} loss={history[-1]['train_loss']:.5f} devIoU={score:.5f}",flush=True)
     resolved = dict(DEFAULTS.to_dict(), seed=seed, epochs=epochs, steps=steps, batch=batch, patch=patch, width=width, lr=lr)
     write_json(out/"training.json",dict(seed=seed,epochs=epochs,steps=steps,batch=batch,patch=patch,width=width,lr=lr,
+               architecture=architecture, pretrained_checkpoint_sha256=sha(pretrained_checkpoint) if pretrained_checkpoint else None,
                resolved_settings=resolved, optimizer="AdamW", lr_schedule="constant", precision="float32; no AMP",
                inference_stride=max(1,patch//2), gradient_accumulation=1,
                preprocessing="per-image percentiles 1,99.5 over input intensities >0, before cropping; clip to [0,1]; no resizing",
@@ -169,7 +177,8 @@ def predict(rows,root,checkpoint,out,split,device="cpu"):
     if out.exists() and any(out.iterdir()):
         raise ValueError("Prediction output must be new or empty")
     state = torch.load(checkpoint,map_location=device,weights_only=True)
-    model = make_model(state["width"]).to(device)
+    architecture = state.get("architecture", "unet")
+    model = make_model(state["width"], architecture).to(device)
     model.load_state_dict(state["state"])
     out.mkdir(parents=True,exist_ok=True)
     for row in rows:
@@ -178,7 +187,7 @@ def predict(rows,root,checkpoint,out,split,device="cpu"):
         # Prediction never loads or examines a reference mask.
         p = tiled(model,array(relative(root,row["image"])),device,state["patch"],max(1,state["patch"]//2))
         np.save(out/(row["case_id"]+".npy"),p,allow_pickle=False)
-    write_json(out/"run.json",dict(model_sha256=sha(checkpoint),pipeline_id="reference_unet_v1_perimage_p1_99.5_hann_halfstride",
+    write_json(out/"run.json",dict(model_sha256=sha(checkpoint),pipeline_id=("reference_unet_v1_perimage_p1_99.5_hann_halfstride" if architecture == "unet" else architecture + "_v1_perimage_p1_99.5_hann_halfstride"),
                                   split=split,patch=state["patch"],device=device,
                                   inference_batch=DEFAULTS.inference_batch,stride=max(1,state["patch"]//2),
                                   normalization=dict(percentiles=DEFAULTS.normalization_percentiles,

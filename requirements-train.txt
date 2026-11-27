@@ -1,2 +1,5 @@
 -r requirements.txt
 torch>=2.2,<3
+
+efficientnet-pytorch==0.7.1
+omegaconf==2.3.0
