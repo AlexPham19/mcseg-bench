@@ -26,6 +26,9 @@ def make_model(width=DEFAULTS.width, architecture="unet", initialize=False, pret
         from .efficientnet_b5 import EfficientNetB5UNet
         initialization = architecture.removeprefix("b5_") if initialize else "random"
         return EfficientNetB5UNet(initialization=initialization, checkpoint=pretrained_checkpoint)
+    if architecture in ("dinov3_linear", "dinounet_s"):
+        from .dinov3_models import build
+        return build(architecture, pretrained_checkpoint if initialize else None)
     if architecture != "unet":
         raise ValueError(f"Unknown architecture: {architecture}")
     import torch
@@ -79,7 +82,7 @@ def tiled(model, image, device, patch=DEFAULTS.patch, stride=None, batch=DEFAULT
 
 def train(rows, root, output, seed=DEFAULTS.seed, epochs=DEFAULTS.epochs, steps=DEFAULTS.steps,
           batch=DEFAULTS.batch, patch=DEFAULTS.patch, width=DEFAULTS.width, lr=DEFAULTS.lr, device="cpu",
-          architecture="unet", pretrained_checkpoint=None):
+          architecture="unet", pretrained_checkpoint=None, allow_nondeterministic=False):
     import torch
     from .metrics import measure, aggregate
     out = Path(output)
@@ -96,7 +99,7 @@ def train(rows, root, output, seed=DEFAULTS.seed, epochs=DEFAULTS.epochs, steps=
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
-    torch.use_deterministic_algorithms(True)
+    torch.use_deterministic_algorithms(True, warn_only=allow_nondeterministic)
     torch.set_num_threads(min(4, torch.get_num_threads()))
     rng = np.random.default_rng(seed)
     model = make_model(width, architecture, initialize=True, pretrained_checkpoint=pretrained_checkpoint).to(device)
@@ -161,6 +164,8 @@ def train(rows, root, output, seed=DEFAULTS.seed, epochs=DEFAULTS.epochs, steps=
     resolved = dict(DEFAULTS.to_dict(), seed=seed, epochs=epochs, steps=steps, batch=batch, patch=patch, width=width, lr=lr)
     write_json(out/"training.json",dict(seed=seed,epochs=epochs,steps=steps,batch=batch,patch=patch,width=width,lr=lr,
                architecture=architecture, pretrained_checkpoint_sha256=sha(pretrained_checkpoint) if pretrained_checkpoint else None,
+               parameters=dict(total=sum(p.numel() for p in model.parameters()),trainable=sum(p.numel() for p in model.parameters() if p.requires_grad)),
+               deterministic_algorithms="warn_only" if allow_nondeterministic else "strict",
                resolved_settings=resolved, optimizer="AdamW", lr_schedule="constant", precision="float32; no AMP",
                inference_stride=max(1,patch//2), gradient_accumulation=1,
                preprocessing="per-image percentiles 1,99.5 over input intensities >0, before cropping; clip to [0,1]; no resizing",

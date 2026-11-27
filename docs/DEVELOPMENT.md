@@ -1,9 +1,11 @@
 # Baseline software checks
 
-The runtime contains one model: the plain U-Net in `mcbench/baseline.py`. Other modules load data, select development thresholds, or evaluate predictions.
+The runtime trains one architecture at a time, selected with `--architecture`: the plain U-Net (`mcbench/baseline.py`, default), EfficientNet-B5 U-Nets (`mcbench/efficientnet_b5.py`, see `EFFICIENTNET_B5.md`) and frozen-DINOv3 models (`mcbench/dinov3_models.py`, see `DINOV3_MODELS.md`). Other modules load data, select development thresholds, or evaluate predictions.
 
 ```text
 mcbench/baseline.py       U-Net, patch sampling, training, tiled inference
+mcbench/efficientnet_b5.py EfficientNet-B5 U-Net (ImageNet / Mammo-CLIP initialization)
+mcbench/dinov3_models.py  frozen DINOv3 ViT-S/16: linear head and Dino U-Net
 mcbench/settings.py       Canonical defaults, shared by CLI and runtime
 mcbench/io.py             manifest/reference/probability validation
 mcbench/metrics.py        pixel/component metrics, group bootstrap
