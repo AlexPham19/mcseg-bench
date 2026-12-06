@@ -1,0 +1,32 @@
+{
+  "4096x3328": {
+    "images": 133,
+    "positive": 69,
+    "positive_percent": 51.8796992481203,
+    "components": 842,
+    "foreground": 62071,
+    "mean_component_area": 73.71852731591449,
+    "foreground_percent": 0.003423685280141836,
+    "components_per_positive_image": 12.202898550724637
+  },
+  "other": {
+    "images": 46,
+    "positive": 27,
+    "positive_percent": 58.69565217391305,
+    "components": 309,
+    "foreground": 29563,
+    "mean_component_area": 95.67313915857605,
+    "foreground_percent": 0.002909483930496963,
+    "components_per_positive_image": 11.444444444444445
+  },
+  "3328x2560": {
+    "images": 58,
+    "positive": 35,
+    "positive_percent": 60.3448275862069,
+    "components": 634,
+    "foreground": 19523,
+    "mean_component_area": 30.793375394321767,
+    "foreground_percent": 0.003950893088424237,
+    "components_per_positive_image": 18.114285714285714
+  }
+}

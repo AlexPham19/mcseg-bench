@@ -1,0 +1,25 @@
+kind,profile,example_path,fold,model_a,model_b,metric,score_a,score_b
+component,"Low DoG, high texture",CSAW-S/fold_2/patient_019/img_017/speck_025,2,dinounet_s,frunet,best_component_iou,0.2222222,0.2
+component,"High DoG, low texture",CSAW-S/fold_3/patient_023/img_042/speck_020,3,dinounet_s,frunet,best_component_iou,0,0
+component,Low local contrast,CSAW-S/fold_4/patient_008/img_012/speck_062,4,dinounet_s,frunet,best_component_iou,0,0
+component,Bright structures nearby,CSAW-S/fold_1/patient_003/img_028/speck_002,1,dinounet_s,frunet,best_component_iou,0,0
+component,Overall leader ahead,CSAW-S/fold_4/patient_014/img_042/speck_003,4,dinounet_s,frunet,best_component_iou,0.6489362,0.3647059
+component,Challenger ahead,CSAW-S/fold_5/patient_016/img_043/speck_010,5,dinounet_s,frunet,best_component_iou,0.4931507,0.6493506
+component,Both often miss,CSAW-S/fold_1/patient_004/img_005/speck_003,1,dinounet_s,frunet,best_component_iou,0,0
+component,Both succeed,CSAW-S/fold_5/patient_021/img_047/speck_001,5,dinounet_s,frunet,best_component_iou,0.6666667,0.6896552
+contour,"Low DoG, high texture",InBreast/fold_4/patient_064/img_196_mlo/speck_075,4,frunet,swin_t,best_component_iou,0.6610169,0.5254237
+contour,"High DoG, low texture",InBreast/fold_4/patient_073/img_162_mlo/speck_050,4,frunet,swin_t,best_component_iou,0.8318584,0.7931034
+contour,Low local contrast,InBreast/fold_1/patient_019/img_270_mlo/speck_064,1,frunet,swin_t,best_component_iou,0,0
+contour,Bright structures nearby,InBreast/fold_3/patient_059/img_126_mlo/speck_049,3,frunet,swin_t,best_component_iou,0,0.1132075
+contour,Overall leader ahead,InBreast/fold_3/patient_080/img_017_cc/speck_044,3,frunet,swin_t,best_component_iou,0.744898,0.4350282
+contour,Challenger ahead,InBreast/fold_2/patient_078/img_221_mlo/speck_003,2,frunet,swin_t,best_component_iou,0.3321429,0.692112
+contour,Both often miss,InBreast/fold_1/patient_001/img_026_cc/speck_002,1,frunet,swin_t,best_component_iou,0,0.008928571
+contour,Both succeed,InBreast/fold_5/patient_027/img_091_mlo/speck_008,5,frunet,swin_t,best_component_iou,0.7946768,0.7747036
+point,"Low DoG, high texture",InBreast/fold_1/patient_059/img_127_cc/speck_052,1,nnunet2d,swinunet,touch1,0,0
+point,"High DoG, low texture",InBreast/fold_1/patient_073/img_161_mlo/speck_112,1,nnunet2d,swinunet,touch1,0,0
+point,Low local contrast,InBreast/fold_1/patient_077/img_115_mlo/speck_098,1,nnunet2d,swinunet,touch1,0,0
+point,Bright structures nearby,InBreast/fold_1/patient_048/img_202_mlo/speck_031,1,nnunet2d,swinunet,touch1,0,0
+point,Overall leader ahead,InBreast/fold_2/patient_035/img_002_cc/speck_009,2,nnunet2d,swinunet,touch1,1,0
+point,Challenger ahead,InBreast/fold_1/patient_052/img_231_mlo/speck_002,1,nnunet2d,swinunet,touch1,0,1
+point,Both often miss,InBreast/fold_1/patient_064/img_200_cc/speck_060,1,nnunet2d,swinunet,touch1,0,0
+point,Both succeed,InBreast/fold_1/patient_067/img_014_mlo/speck_040,1,nnunet2d,swinunet,touch1,1,1

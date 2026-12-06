@@ -1,0 +1,58 @@
+kind,feature,bin,model,overall_best,n_specks,folds_above_baseline,metric,gap,lo,hi,n_groups
+component,area_px,13-30,swin_t,dinounet_s,603,4,best_component_iou,0.006515891,-0.008820422,0.02547815,43
+component,area_px,5-12,swin_t,dinounet_s,409,2,best_component_iou,0.007359822,-0.02594053,0.0467255,26
+component,area_px,1-4,swin_t,dinounet_s,122,5,best_component_iou,0.04018852,0.02037172,0.05748224,15
+component,dog_strength,high,frunet,dinounet_s,595,5,best_component_iou,0.033205,0.008439519,0.06787729,65
+component,dog_strength,low,dinov3_l,dinounet_s,595,2,best_component_iou,0.00482819,-0.01864522,0.02946264,31
+component,dog_fine,high,frunet,dinounet_s,595,5,best_component_iou,0.02316085,-0.001989734,0.06435017,58
+component,dog_fine,low,dinov3_l,dinounet_s,595,2,best_component_iou,0.01659111,-0.01021741,0.04111669,43
+component,dog_coarse,high,frunet,dinounet_s,595,5,best_component_iou,0.03622097,0.01168844,0.06924227,65
+component,dog_coarse,low,swin_t,dinounet_s,595,3,best_component_iou,0.01052556,-0.01323746,0.03229342,31
+component,contrast_cnr,high,frunet,dinounet_s,595,5,best_component_iou,0.02820975,0.003420007,0.06341781,66
+component,background_texture,low,dinov3_s,dinounet_s,595,3,best_component_iou,0.004235932,-0.02851316,0.02826707,54
+component,background_texture,high,swin_t,dinounet_s,595,3,best_component_iou,0.006643348,-0.01585706,0.02934153,39
+component,background_texture,mid,swin_t,dinounet_s,595,2,best_component_iou,2.12689e-05,-0.02093433,0.02943542,51
+component,background_level,low,dinov3_s,dinounet_s,595,3,best_component_iou,0.0206699,-0.003293298,0.04012501,57
+component,background_level,mid,swin_t,dinounet_s,598,3,best_component_iou,0.006794352,-0.01757051,0.03261243,53
+component,background_level,high,dinov3_l,dinounet_s,592,2,best_component_iou,0.002342476,-0.02625685,0.02868995,39
+component,distractor_ratio,low,frunet,dinounet_s,595,4,best_component_iou,0.02259638,-0.002017783,0.05785861,61
+component,distractor_ratio,high,swin_t,dinounet_s,595,3,best_component_iou,0.01310134,-0.005702317,0.03708674,32
+component,ridge_coherence,mid,swin_t,dinounet_s,595,4,best_component_iou,0.009814056,-0.01101362,0.03691649,54
+component,ridge_coherence,low,dinov3_s,dinounet_s,595,2,best_component_iou,0.00334917,-0.02863736,0.02688001,58
+component,aspect,low,dinov3_s,dinounet_s,597,3,best_component_iou,0.0009903629,-0.02427773,0.01975073,55
+component,aspect,high,swin_t,dinounet_s,482,4,best_component_iou,0.01147697,-0.01305558,0.03402703,49
+component,fill,high,swin_t,dinounet_s,528,3,best_component_iou,0.004501382,-0.01217771,0.02332702,47
+component,dog_x_texture,high / low,frunet,dinounet_s,373,5,best_component_iou,0.03317747,-0.002758934,0.07834875,50
+component,dog_x_texture,low / high,dinov3_l,dinounet_s,302,2,best_component_iou,0.01226771,-0.01761249,0.04490849,25
+component,dog_x_texture,low / low,dinounet_l,dinounet_s,87,2,best_component_iou,0.002760278,-0.06874207,0.03421124,14
+component,dog_x_texture,mid / mid,swinunet,dinounet_s,233,3,best_component_iou,0.01597853,-0.01825374,0.05964171,33
+component,dog_x_texture,high / mid,frunet,dinounet_s,156,4,best_component_iou,0.03042376,0.004675407,0.07154655,43
+component,dog_x_texture,mid / high,dinov3_s,dinounet_s,227,3,best_component_iou,0.01133157,-0.01969601,0.04018405,31
+component,dog_x_texture,low / mid,dinov3_l,dinounet_s,206,3,best_component_iou,0.007102927,-0.04289435,0.06902083,19
+component,dog_x_texture,high / high,frunet,dinounet_s,66,5,best_component_iou,0.03993443,-0.01531771,0.1111066,22
+component,area_x_dog,31+ / high,frunet,dinounet_s,293,5,best_component_iou,0.02243416,-0.007166635,0.05142223,57
+component,area_x_dog,13-30 / high,frunet,dinounet_s,202,4,best_component_iou,0.05928001,0.01825962,0.1267774,32
+component,area_x_dog,5-12 / high,swin_t,dinounet_s,77,4,best_component_iou,0.01598756,-0.02700763,0.08940412,20
+component,area_x_dog,31+ / mid,frunet,dinounet_s,206,3,best_component_iou,0.01286415,-0.02532417,0.05450972,43
+component,area_x_dog,13-30 / low,swin_t,dinounet_s,215,4,best_component_iou,0.01099517,-0.008264074,0.02813054,22
+component,area_x_dog,5-12 / low,dinov3_l,dinounet_s,177,2,best_component_iou,0.02849111,-0.01258193,0.0921328,19
+component,area_x_dog,1-4 / mid,nnunet2d,dinounet_s,48,3,best_component_iou,0.06925467,-0.001022773,0.1348586,12
+contour,area_px,13-30,medsam_b,frunet,480,2,best_component_iou,0.002011799,-0.02391977,0.04599892,41
+contour,area_px,5-12,medsam_b,frunet,174,4,best_component_iou,0.04099998,0.004989253,0.05454646,17
+contour,dog_x_texture,low / mid,nnunet2d,frunet,244,2,best_component_iou,0.000369337,-0.07077002,0.05564508,33
+contour,area_x_dog,13-30 / low,medsam_b,frunet,233,3,best_component_iou,0.02828016,-0.01082304,0.107492,21
+contour,area_x_dog,5-12 / low,swin_t,frunet,131,4,best_component_iou,0.05675895,0.01316002,0.1154866,13
+contour,area_x_dog,5-12 / mid,swinunet,frunet,40,4,best_component_iou,0.04132234,-0.04274268,0.07011246,11
+point,local_tissue,<90%,swinunet,nnunet2d,48,4,touch1,0.03333333,-0.07557576,0.1689314,15
+point,dog_strength,low,swin_t,nnunet2d,1348,2,touch1,0.005341246,-0.00463979,0.01703813,64
+point,dog_coarse,low,swin_t,nnunet2d,1348,2,touch1,0.00652819,-0.001270147,0.01557821,69
+point,contrast_cnr,low,dinov3_l,nnunet2d,1348,4,touch1,0.007566766,-0.006010067,0.0198657,65
+point,background_texture,high,swinunet,nnunet2d,1348,3,touch1,0.0194362,-0.01443527,0.06393424,66
+point,background_level,high,dinov3_l,nnunet2d,1348,4,touch1,0.02433234,0.00612128,0.04087334,61
+point,background_level,mid,swinunet,nnunet2d,1347,2,touch1,0.001633259,-0.03268903,0.03715422,71
+point,dog_x_texture,low / high,swin_t,nnunet2d,592,2,touch1,0.008783784,-0.005202547,0.02441268,52
+point,dog_x_texture,high / mid,swinunet,nnunet2d,437,3,touch1,0.004576659,-0.02570504,0.03626809,62
+point,dog_x_texture,low / mid,swin_t,nnunet2d,457,4,touch1,0.007002188,-0.007783201,0.02804486,48
+point,dog_x_texture,mid / mid,dinov3_l,nnunet2d,453,3,touch1,0.01059603,-0.02899864,0.04622974,55
+point,dog_x_texture,high / high,swinunet,nnunet2d,282,4,touch1,0.06879433,0.02816791,0.1187222,51
+point,dog_x_texture,mid / high,swinunet,nnunet2d,474,3,touch1,0.03417722,-0.0168526,0.1130562,57
