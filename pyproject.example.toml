@@ -1,0 +1,126 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcseg-bench"
+version = "1.0.0"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26,<3",
+    "scipy>=1.11,<2",
+    "scikit-image>=0.22,<1",
+    "Pillow>=10",
+    "torch>=2.5,<3",
+    "torchvision>=0.20,<1",
+    "filelock>=3.13,<4",
+]
+
+[tool.mcseg]
+split_commit = "d7ac04e89e6fbe85165a0c33836f979b9b7d59b9"
+folds = [1, 2, 3, 4, 5]
+seeds = [420, 67, 69]
+bootstrap_draws = 2000
+bootstrap_seed = 420
+
+[tool.mcseg.recipe]
+epochs = 300
+steps_per_epoch = 96
+batch = 16
+microbatches = [16, 8, 4, 2, 1]
+patch = 256
+stride = 128
+inference_batch = 32
+weight_decay = 0.0001
+lr = 0.0003
+min_lr = 0.00003
+warmup_epochs = 3
+validation_interval = 10
+loader_workers = 2
+protocol = "native 16-bit percentile preprocessing, patient-balanced patch sampling, augmentation, cosine schedule, and Hanning tiled inference with soft Dice + BCE"
+cutoffs = [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 0.975, 0.99]
+
+[tool.mcseg.paths]
+splits = "."
+outputs = "runs"
+# Configure local dataset caches and third-party model repositories below before full training:
+csaw_cache = "inputs/csaw_s_cache"
+expert_manifest = "inputs/expert_manifest.json"
+expert_a_root = "inputs/expert_a"
+expert_decoder = "inputs/expert_mask_decode.py"
+inbreast_census = "inputs/inbreast_census"
+inbreast_snapshot = "inputs/inbreast_storage"
+dinov3_repo = "inputs/repos/dinov3"
+dinounet_repo = "inputs/repos/DinoUNet"
+dinounet_compatibility = "benchmark/dino_compatibility.py"
+medsam_repo = "inputs/repos/MedSAM"
+mammo_repo = "inputs/repos/Mammo-CLIP"
+frunet_repo = "inputs/repos/FR-UNet"
+swinunet_repo = "inputs/repos/Swin-Unet"
+
+[tool.mcseg.models.unet]
+source = "PlainUNet base24 (from scratch)"
+exposure = "csaw_train_only"
+
+[tool.mcseg.models.nnunet2d]
+source = "Official PlainConvUNet 2D 7-stage (dynamic-network-architectures, from scratch)"
+exposure = "csaw_train_only"
+
+[tool.mcseg.models.frunet]
+source = "https://github.com/lseventeen/FR-UNet"
+exposure = "csaw_train_only"
+
+[tool.mcseg.models.efficientnet_b5]
+weights = "inputs/weights/efficientnet-b5-b6417697.pth"
+sha_prefix = "b6417697"
+source = "https://github.com/lukemelas/EfficientNet-PyTorch"
+exposure = "unverified"
+
+[tool.mcseg.models.mammo_clip_b5]
+weights = "inputs/weights/mammo_encoder_public_weights.pt"
+sha256 = "13aeb82b6054c6fc6099a58f4e099ab362ff036aefbb38cfa60dd0921af0a375"
+source = "https://github.com/batmanlab/Mammo-CLIP"
+commit = "0d68563352c06784400080e140ae3d447e779283"
+exposure = "unverified"
+
+[tool.mcseg.models.swin_t]
+weights = "inputs/weights/swin_t-704ceda3.pth"
+sha_prefix = "704ceda3"
+source = "https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.swin_t.html"
+exposure = "unverified"
+
+[tool.mcseg.models.swinunet]
+weights = "inputs/weights/swin_tiny_patch4_window7_224.pth"
+patch = 224
+stride = 112
+source = "https://github.com/HuCaoFighting/Swin-Unet"
+exposure = "unverified"
+
+[tool.mcseg.models.medsam_b]
+weights = "inputs/weights/medsam_vit_b.pth"
+source = "https://github.com/bowang-lab/MedSAM"
+exposure = "unverified"
+
+[tool.mcseg.models.dinov3_s]
+entry = "dinov3_vits16"
+weights = "inputs/weights/dinov3_vits16_pretrain_lvd1689m-08c60483.pth"
+sha256 = "08c60483bc63c04f533611e34bf70b120eedb7240f469bc16e9e20bf344b941d"
+source = "https://github.com/facebookresearch/dinov3"
+exposure = "unverified"
+
+[tool.mcseg.models.dinov3_l]
+entry = "dinov3_vitl16"
+weights = "inputs/weights/dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth"
+sha_prefix = "8aa4cbdd"
+source = "https://github.com/facebookresearch/dinov3"
+exposure = "unverified"
+
+[tool.mcseg.models.dinounet_s]
+weights_from = "dinov3_s"
+source = "https://github.com/yifangao112/DinoUNet"
+commit = "8cb6c9f892abf073b959c3b4497163ce8d1fde3c"
+
+[tool.mcseg.models.dinounet_l]
+weights_from = "dinov3_l"
+source = "https://github.com/yifangao112/DinoUNet"
+commit = "8cb6c9f892abf073b959c3b4497163ce8d1fde3c"

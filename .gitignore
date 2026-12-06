@@ -19,3 +19,7 @@ runs/
 *.ckpt
 *.zip
 *.tar
+.pytest_cache/
+inputs/
+~$*.docx
+*.tmp
